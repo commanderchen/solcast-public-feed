@@ -2,8 +2,8 @@ name: Fetch Solcast 72h Forecast
 
 on:
   schedule:
-    # Runs daily at 21:15 UTC = 07:15 AM AEST (Brisbane)
-    - cron: '15 21 * * *'
+    # Runs daily at 19:15 UTC = 05:15 AM AEST (Brisbane)
+    - cron: '15 19 * * *'
   workflow_dispatch: # Adds a manual "Run workflow" button
 
 permissions:

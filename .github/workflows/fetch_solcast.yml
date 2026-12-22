@@ -22,7 +22,7 @@ jobs:
           API_KEY: ${{ secrets.SOLCAST_API_KEY }}
         run: |
           curl -fsSL -H "Authorization: Bearer ${API_KEY}" \
-            "https://solcast.com.au/{RES_ID}/forecasts?format=json&hours=72" \
+            "https://api.solcast.com.au/rooftop_sites/{RES_ID}/forecasts?format=json&hours=72" \
             -o forecast.json
 
       - name: Commit updated forecast.json

@@ -8,10 +8,19 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
-  fetch-and-commit:
+  fetch-and-deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,3 +41,18 @@ jobs:
           git add forecast.json
           git diff --staged --quiet || git commit -m "Update Solcast forecast $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push
+
+      - name: Prepare GitHub Pages bundle
+        run: |
+          mkdir -p _site
+          cp forecast.json _site/forecast.json
+          echo '<!DOCTYPE html><html><body><a href="./forecast.json">Solcast 72h Forecast JSON</a></body></html>' > _site/index.html
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './_site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
